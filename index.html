@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Fida 🌙🌻❤️</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1a1a40, #0d0d26, #000);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+h1 {
+    margin-top: 120px;
+    font-size: 2.5em;
+    color: #ffd700;
+    text-shadow: 0 0 15px #ffd700;
+}
+
+.buttons {
+    margin-top: 40px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: #ffcc70;
+    color: #1a1a40;
+    box-shadow: 0 0 15px #ffcc70;
+    animation: softPulse 1.5s infinite;
+}
+
+@keyframes softPulse {
+    0% { transform: scale(1); box-shadow: 0 0 15px #ffcc70; }
+    50% { transform: scale(1.05); box-shadow: 0 0 30px #ffd700; }
+    100% { transform: scale(1); box-shadow: 0 0 15px #ffcc70; }
+}
+
+#noBtn {
+    background: white;
+    color: #1a1a40;
+    position: absolute;
+}
+
+.fall {
+    position: absolute;
+    font-size: 24px;
+    animation: fall linear infinite;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+#spotifyPlayer {
+    display: none;
+    margin-top: 30px;
+}
+
+#finalMessage {
+    display: none;
+    margin-top: 60px;
+    font-size: 2em;
+    color: #ffdf80;
+    text-shadow: 0 0 20px #ffd700;
+}
+</style>
+</head>
+<body>
+
+<h1 id="question">Will you be my Valentine, Fida? 🥺🌻</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 🤭</button>
+</div>
+
+<div id="spotifyPlayer">
+    <iframe src="https://open.spotify.com/embed/track/7m8j6syMsmgtxPcutFNB80"
+        width="300" height="80" frameborder="0"
+        allow="encrypted-media"></iframe>
+</div>
+
+<div id="finalMessage">
+    🌻 From Faris ❤️ <br><br>
+    I love you Fida 🤭❤️ <br>
+    You are my moonlight, my sunflower, my forever 🌙🌻
+    <br><br>
+    <button onclick="foreverGlow()">Forever? ✨</button>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let spotifyPlayer = document.getElementById("spotifyPlayer");
+let finalMessage = document.getElementById("finalMessage");
+let size = 1;
+
+noBtn.style.left = "55%";
+noBtn.style.top = "65%";
+
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+    size += 0.1;
+    yesBtn.style.transform = "scale(" + size + ")";
+});
+
+yesBtn.addEventListener("click", function() {
+    document.getElementById("question").style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    spotifyPlayer.style.display = "block";
+    finalMessage.style.display = "block";
+});
+
+/* Stars */
+for (let i = 0; i < 100; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(star);
+}
+
+/* Falling sunflowers & hearts */
+function createFalling(emoji) {
+    let el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = emoji;
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+}
+
+setInterval(() => {
+    createFalling("🌻");
+    createFalling("💛");
+}, 800);
+
+function foreverGlow() {
+    finalMessage.style.textShadow =
+        "0 0 30px #ffdf80, 0 0 50px #ffd700";
+}
+</script>
+
+</body>
+</html>
